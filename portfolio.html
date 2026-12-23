@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of a Full-Stack Developer building web applications, automation solutions, and digital experiences." />
+  <title>Lokesh Prudhvi — Full-Stack Developer</title>
+  <style>
+    :root {
+      --bg: #0a0a0a;
+      --surface: #141414;
+      --surface-2: #191919;
+      --text: #ededed;
+      --muted: #929292;
+      --line: #292929;
+      --accent: #c7f36b;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(10,10,10,.88); backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { height: 72px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { font-weight: 750; letter-spacing: -.04em; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; color: var(--muted); font-size: .88rem; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .menu-btn { display: none; border: 1px solid var(--line); background: transparent; color: var(--text); padding: 8px 12px; border-radius: 8px; }
+    .hero { min-height: 680px; display: flex; align-items: center; padding: 100px 0 115px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .16em; font: 600 .72rem/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.7rem); line-height: .98; letter-spacing: -.075em; max-width: 900px; margin: 26px 0; }
+    h1 em { color: var(--muted); font-family: Georgia, serif; font-weight: 400; }
+    .hero-copy { max-width: 620px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 19px; border: 1px solid var(--line); border-radius: 7px; font-size: .9rem; font-weight: 650; transition: .2s; }
+    .btn-primary { background: var(--accent); color: #111; border-color: var(--accent); }
+    .btn-primary:hover { background: #d7ff85; transform: translateY(-2px); }
+    .btn-secondary:hover { border-color: var(--muted); transform: translateY(-2px); }
+    .hero-meta { display: flex; gap: 28px; margin-top: 72px; color: var(--muted); font: .76rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .hero-meta span::before { content: "●"; color: var(--accent); margin-right: 9px; font-size: .65rem; }
+    section { padding: 100px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 30px; margin-bottom: 48px; }
+    .section-kicker { color: var(--accent); font: .72rem ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px; }
+    h2 { font-size: clamp(2.1rem, 4vw, 3.5rem); letter-spacing: -.06em; line-height: 1.08; }
+    .section-intro { max-width: 390px; color: var(--muted); font-size: .95rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 70px; }
+    .about-copy { color: #b5b5b5; font-size: 1.1rem; max-width: 620px; }
+    .about-copy p + p { margin-top: 18px; }
+    .info-panel { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 26px; }
+    .info-row { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: .9rem; }
+    .info-row:last-child { border: 0; }
+    .info-row span:first-child { color: var(--muted); }
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { border: 1px solid var(--line); background: var(--surface); color: #c8c8c8; border-radius: 6px; padding: 10px 14px; font-size: .86rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { border: 1px solid var(--line); background: var(--surface); border-radius: 12px; overflow: hidden; transition: .25s; }
+    .project:hover { border-color: #555; transform: translateY(-4px); }
+    .project-visual { min-height: 205px; padding: 24px; display: flex; align-items: flex-end; background: linear-gradient(135deg, #20251a, #111); }
+    .project:nth-child(2) .project-visual { background: linear-gradient(135deg, #1b2028, #111); }
+    .project:nth-child(3) .project-visual { background: linear-gradient(135deg, #282019, #111); }
+    .project:nth-child(4) .project-visual { background: linear-gradient(135deg, #211b28, #111); }
+    .mock-window { width: 100%; border: 1px solid #414141; border-radius: 8px; background: rgba(10,10,10,.75); padding: 13px; }
+    .mock-dots { display: flex; gap: 5px; margin-bottom: 14px; }
+    .mock-dots i { width: 6px; height: 6px; border-radius: 50%; background: #666; }
+    .mock-line { height: 7px; border-radius: 4px; background: #484848; width: 72%; margin: 8px 0; }
+    .mock-line.short { width: 42%; background: var(--accent); }
+    .project-content { padding: 24px; }
+    .project-type { color: var(--accent); font: .68rem ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em; }
+    h3 { font-size: 1.25rem; margin: 8px 0; letter-spacing: -.03em; }
+    .project-content p { color: var(--muted); font-size: .9rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .tags span { color: #aaa; background: var(--surface-2); padding: 5px 8px; border-radius: 4px; font: .68rem ui-monospace, monospace; }
+    .experience { display: grid; grid-template-columns: 180px 1fr; gap: 30px; padding: 26px 0; border-top: 1px solid var(--line); }
+    .experience time { color: var(--muted); font: .78rem ui-monospace, monospace; }
+    .experience p { color: var(--muted); max-width: 700px; margin-top: 8px; }
+    .contact-box { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: clamp(28px, 6vw, 64px); display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+    .contact-box h2 { max-width: 620px; margin: 14px 0; }
+    .contact-box p { color: var(--muted); }
+    footer { padding: 28px 0; color: var(--muted); font: .75rem ui-monospace, monospace; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    @media (max-width: 700px) {
+      .container { width: min(100% - 32px, var(--max)); }
+      .nav-links { display: none; position: absolute; top: 71px; left: 0; right: 0; padding: 20px 24px; background: #101010; border-bottom: 1px solid var(--line); flex-direction: column; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: block; }
+      .hero { min-height: auto; padding: 100px 0 80px; }
+      .hero-meta { flex-direction: column; gap: 12px; margin-top: 50px; }
+      section { padding: 72px 0; }
+      .section-head, .contact-box { display: block; }
+      .section-intro { margin-top: 18px; }
+      .about-grid, .projects { grid-template-columns: 1fr; gap: 24px; }
+      .experience { grid-template-columns: 1fr; gap: 8px; }
+      .contact-box .btn { margin-top: 26px; }
+      .footer-inner { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home">LP<span>.</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">Menu</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div>
+        <div class="eyebrow">Full-Stack Developer · Web · AI</div>
+        <h1>Building digital<br>things that <em>work.</em></h1>
+        <p class="hero-copy">I’m Lokesh Prudhvi, a developer focused on building useful web applications, thoughtful user experiences, and practical technology solutions. I work across frontend, backend, SEO, and AI-powered integrations.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#work">Explore my work ↗</a>
+          <a class="btn btn-secondary" href="mailto:hello@example.com">Get in touch</a>
+        </div>
+        <div class="hero-meta"><span>Available for opportunities</span><span>Based in India</span><span>Building for the web</span></div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / About</div><h2>Curious by nature.<br>Developer by practice.</h2></div>
+          <p class="section-intro">I enjoy turning complex problems into straightforward, reliable digital experiences.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>My work sits at the intersection of web development and problem-solving. I build responsive interfaces, connect them to reliable backends, and think about the full experience—from performance and usability to search visibility.</p>
+            <p>I’m also exploring AI application development, including chat experiences, workflow automation, and integrating AI capabilities into practical products.</p>
+          </div>
+          <div class="info-panel">
+            <div class="info-row"><span>Primary focus</span><strong>Full-Stack Development</strong></div>
+            <div class="info-row"><span>Core stack</span><strong>React · Node.js · SQL</strong></div>
+            <div class="info-row"><span>Also interested in</span><strong>AI · SEO · Automation</strong></div>
+            <div class="info-row"><span>Location</span><strong>India</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Toolkit</div><h2>Tools I work with.</h2></div>
+          <p class="section-intro">A practical mix of development technologies and tools for shipping end-to-end solutions.</p>
+        </div>
+        <div class="skills">
+          <span class="skill">JavaScript</span><span class="skill">React</span><span class="skill">Node.js</span><span class="skill">Express</span><span class="skill">MongoDB</span><span class="skill">SQL</span><span class="skill">HTML & CSS</span><span class="skill">REST APIs</span><span class="skill">Git & GitHub</span><span class="skill">Postman</span><span class="skill">Python</span><span class="skill">AI Integrations</span><span class="skill">SEO</span><span class="skill">Google Analytics</span><span class="skill">Figma</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Selected work</div><h2>Things I’ve built.</h2></div>
+          <p class="section-intro">A selection of product and client work. Replace the project links and descriptions with your live URLs and final case-study details.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-visual"><div class="mock-window"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+            <div class="project-content"><div class="project-type">E-commerce · Client project</div><h3>Shopify Web Store</h3><p>A storefront experience built to present products clearly and support a smooth customer journey.</p><div class="tags"><span>Shopify</span><span>Frontend</span><span>E-commerce</span></div></div>
+          </article>
+          <article class="project">
+            <div class="project-visual"><div class="mock-window"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-line" style="width:58%"></div></div></div>
+            <div class="project-content"><div class="project-type">Education · Web application</div><h3>LMS Portal</h3><p>A learning management portal designed to organize learning content and provide a structured digital learning experience.</p><div class="tags"><span>React</span><span>Web App</span><span>Dashboard</span></div></div>
+          </article>
+          <article class="project">
+            <div class="project-visual"><div class="mock-window"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-line"></div></div></div>
+            <div class="project-content"><div class="project-type">Product · SaaS concept</div><h3>Resume Builder</h3><p>A resume-building product concept focused on helping users create structured, ATS-conscious resumes.</p><div class="tags"><span>React</span><span>Product UI</span><span>SEO</span></div></div>
+          </article>
+          <article class="project">
+            <div class="project-visual"><div class="mock-window"><div class="mock-dots"><i></i><i></i><i></i></div><div class="mock-line short"></div><div class="mock-line"></div><div class="mock-line" style="width:50%"></div></div></div>
+            <div class="project-content"><div class="project-type">AI · Experimental product</div><h3>Private Chat Experience</h3><p>A lightweight two-person chat concept using shareable access links or codes, designed without persistent chat storage.</p><div class="tags"><span>JavaScript</span><span>Realtime</span><span>AI Exploration</span></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">04 / Experience</div><h2>Where I’ve contributed.</h2></div>
+          <p class="section-intro">Experience across web development, product work, and technical problem-solving.</p>
+        </div>
+        <div class="experience">
+          <time>Recent</time><div><h3>Senior Full-Stack / Web Developer — OTP Global Solutions</h3><p>Worked on web development, React implementation, performance-focused rendering, data presentation, and analytics-related tasks. Update this section with your exact title, dates, and responsibilities.</p></div>
+        </div>
+        <div class="experience">
+          <time>Previous</time><div><h3>Web Developer — Professional & Freelance Projects</h3><p>Built and worked on websites and web experiences, with exposure to frontend development, e-commerce, and SEO. Add employer names and dates where appropriate.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="contact-box">
+          <div><div class="section-kicker">05 / Contact</div><h2>Have a project or opportunity in mind?</h2><p>Let’s discuss what you’re building and how I can contribute.</p></div>
+          <a class="btn btn-primary" href="mailto:hello@example.com">Email me ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><span>© <span id="year"></span> Lokesh Prudhvi</span><span>Designed & built with care.</span></div></footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+    }));
+  </script>
+</body>
+</html>
